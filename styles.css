@@ -238,6 +238,48 @@ footer {
     color: white;
 }
 
+.download-button {
+    display: inline-grid;
+    justify-items: center;
+    gap: 0.85rem;
+    margin: 1.25rem auto 0.65rem;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.download-button img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    transition: transform 160ms ease, filter 160ms ease;
+}
+
+.download-button span {
+    color: black;
+    background-color: #f0c36a;
+    padding: 0.75rem 1rem;
+}
+
+.download-button:hover {
+    color: white;
+}
+
+.download-button:hover img {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 16px rgba(240, 195, 106, 0.22));
+}
+
+.download-button:hover span {
+    background-color: white;
+}
+
+.download-note {
+    margin: 0 auto 2rem;
+    color: #dddddd;
+}
+
 .support-form {
     display: grid;
     gap: 0.85rem;
