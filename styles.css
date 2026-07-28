@@ -238,45 +238,54 @@ footer {
     color: white;
 }
 
-.download-button {
-    display: inline-grid;
+.download-area {
+    display: grid;
     justify-items: center;
-    gap: 0.85rem;
-    margin: 1.25rem auto 0.65rem;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
+    gap: 0.65rem;
+    margin: 2rem auto 2.5rem;
+}
+
+.download-button {
+    display: block;
+    padding: 0.65rem;
+    border: 2px solid rgba(240, 195, 106, 0.45);
+    background-color: rgba(255, 255, 255, 0.04);
+    transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
 .download-button img {
-    width: 120px;
-    height: 120px;
+    display: block;
+    width: 140px;
+    height: 140px;
     object-fit: contain;
     image-rendering: pixelated;
-    transition: transform 160ms ease, filter 160ms ease;
+    transition: filter 160ms ease;
 }
 
-.download-button span {
-    color: black;
-    background-color: #f0c36a;
-    padding: 0.75rem 1rem;
+.download-label {
+    margin: 0.5rem 0 0;
+    color: #f0c36a;
+    font-weight: bold;
+    letter-spacing: 0.04em;
 }
 
 .download-button:hover {
-    color: white;
+    transform: translateY(-2px);
+    border-color: #f0c36a;
+    background-color: rgba(240, 195, 106, 0.08);
 }
 
 .download-button:hover img {
-    transform: translateY(-2px);
     filter: drop-shadow(0 0 16px rgba(240, 195, 106, 0.22));
 }
 
-.download-button:hover span {
-    background-color: white;
+.download-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 .download-note {
-    margin: 0 auto 2rem;
+    margin: 0;
     color: #dddddd;
 }
 
