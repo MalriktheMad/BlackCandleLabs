@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Black Candle Labs - PC Support & Data Recovery</title>
     <link rel="icon" type="image/x-icon" href="logos/favicon.ico">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20260805-presence">
 </head>
 <body>
     <header>
@@ -51,6 +51,16 @@
             <section id="developer-access" class="developer-access" aria-labelledby="developer-access-heading">
                 <p class="section-label">Private workspace</p>
                 <h2 id="developer-access-heading">Developer Access</h2>
+
+                <div class="online-developers" aria-labelledby="online-developers-heading">
+                    <div class="online-developers-heading">
+                        <h3 id="online-developers-heading">Developers Online</h3>
+                        <span id="online-developer-count" class="online-developer-count">0</span>
+                    </div>
+                    <ul id="online-developer-list" class="online-developer-list" aria-live="polite">
+                        <li class="presence-empty">Checking presence…</li>
+                    </ul>
+                </div>
 
                 <form id="login-form" class="login-form">
                     <label for="login-username">Username</label>
@@ -167,6 +177,6 @@
     <footer>
         <p>&copy; 2026 Black Candle Labs. All rights reserved.</p>
     </footer>
-    <script src="message-board.js"></script>
+    <script src="message-board.js?v=20260805-presence"></script>
 </body>
 </html>

@@ -25,6 +25,8 @@ const logoutButton = document.querySelector("#logout-button");
 const accountPanel = document.querySelector("#account-panel");
 const accountName = document.querySelector("#account-name");
 const authStatus = document.querySelector("#auth-status");
+const onlineDeveloperList = document.querySelector("#online-developer-list");
+const onlineDeveloperCount = document.querySelector("#online-developer-count");
 const messageForm = document.querySelector("#message-form");
 const messageLoginRequired = document.querySelector("#message-login-required");
 const messagesElement = document.querySelector("#messages");
@@ -61,6 +63,7 @@ function setServerState(state) {
     if (cameOnline) {
         void loadSession();
         void loadMessages();
+        void loadPresence();
     }
 }
 
@@ -109,11 +112,59 @@ function setUser(user) {
     if (loggedIn) {
         accountName.textContent = user.displayName;
         void loadFiles();
+        void refreshPresence();
     } else {
         accountName.textContent = "";
         filesElement.replaceChildren();
         resetStorageDisplay();
+        void loadPresence();
     }
+}
+
+function renderPresence(developers) {
+    onlineDeveloperList.replaceChildren();
+    onlineDeveloperCount.textContent = String(developers.length);
+
+    if (developers.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "presence-empty";
+        empty.textContent = "No developers online.";
+        onlineDeveloperList.append(empty);
+        return;
+    }
+
+    for (const developer of developers) {
+        const item = document.createElement("li");
+        item.textContent = developer.displayName;
+        onlineDeveloperList.append(item);
+    }
+}
+
+async function loadPresence() {
+    try {
+        const response = await apiFetch("/api/presence");
+        const data = await readJson(response);
+        if (!response.ok || !Array.isArray(data.developers)) throw new Error();
+        renderPresence(data.developers);
+    } catch (_error) {
+        onlineDeveloperCount.textContent = "–";
+        onlineDeveloperList.replaceChildren();
+        const unavailable = document.createElement("li");
+        unavailable.className = "presence-empty";
+        unavailable.textContent = "Presence unavailable.";
+        onlineDeveloperList.append(unavailable);
+    }
+}
+
+async function refreshPresence() {
+    if (currentUser) {
+        const response = await apiFetch("/api/presence/heartbeat", { method: "POST" }).catch(() => null);
+        if (response?.status === 401) {
+            setUser(null);
+            return;
+        }
+    }
+    await loadPresence();
 }
 
 async function copyChecksum(checksum) {
@@ -438,3 +489,6 @@ fileRefresh.addEventListener("click", loadFiles);
 cleanupExpiredButton.addEventListener("click", cleanupExpiredFiles);
 checkServerHealth();
 window.setInterval(checkServerHealth, 30000);
+window.setInterval(() => {
+    if (serverOnline) void refreshPresence();
+}, 30000);

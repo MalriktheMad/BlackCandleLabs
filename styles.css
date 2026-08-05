@@ -243,6 +243,50 @@ a:hover {
     text-align: center;
 }
 
+.online-developers {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(240, 195, 106, 0.35);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.online-developers-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.online-developers-heading h3 {
+    color: #f0c36a;
+}
+
+.online-developer-count {
+    min-width: 1.75rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid #72d58b;
+    color: #72d58b;
+    text-align: center;
+}
+
+.online-developer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+}
+
+.online-developer-list li:not(.presence-empty) {
+    padding: 0.35rem 0.65rem;
+    border-left: 3px solid #72d58b;
+    background: rgba(114, 213, 139, 0.08);
+}
+
+.presence-empty {
+    color: #aaaaaa;
+}
+
 .login-form {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
