@@ -159,6 +159,420 @@ a:hover {
     background-color: white;
 }
 
+/* Lab Server */
+.lab-server-panel {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border: 2px solid rgba(240, 195, 106, 0.55);
+    box-shadow: 0 0 30px rgba(240, 195, 106, 0.1);
+}
+
+.lab-server-panel section {
+    margin-bottom: 0;
+}
+
+.lab-server-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.lab-server-status-row h2 {
+    margin-bottom: 0;
+}
+
+.lab-server-cover {
+    position: relative;
+    min-height: 34rem;
+    padding: 0;
+    overflow: hidden;
+    background: black;
+}
+
+.lab-server-cover img {
+    display: block;
+    width: 100%;
+    height: min(72vh, 48rem);
+    object-fit: contain;
+    image-rendering: pixelated;
+    background: black;
+}
+
+.server-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid currentColor;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.status-light {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.server-checking {
+    color: #aaaaaa;
+}
+
+.server-online {
+    color: #72d58b;
+}
+
+.server-offline {
+    color: #f0a49c;
+}
+
+.developer-access,
+.message-board {
+    max-width: 760px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.developer-access h2,
+.file-transfer h2 {
+    text-align: center;
+}
+
+.login-form {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(240, 195, 106, 0.35);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.login-form label,
+.upload-form label {
+    color: #f0c36a;
+    font-weight: bold;
+}
+
+.login-form input,
+.upload-form input[type="file"],
+.upload-form select {
+    min-width: 0;
+    padding: 0.7rem;
+    border: 1px solid rgba(240, 195, 106, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    color-scheme: dark;
+    font: inherit;
+}
+
+.upload-form select option {
+    background-color: #100e0d;
+    color: white;
+}
+
+.account-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid #f0c36a;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.workspace-status {
+    display: block;
+    margin-top: 0.75rem;
+    color: #dddddd;
+    text-align: center;
+}
+
+.file-transfer {
+    max-width: 900px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.upload-form {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(240, 195, 106, 0.35);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.storage-meter {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    color: #aaaaaa;
+    font-size: 0.9rem;
+}
+
+.file-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.file-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid #f0c36a;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.file-card h4 {
+    color: #f0c36a;
+    overflow-wrap: anywhere;
+}
+
+.file-card p {
+    color: #aaaaaa;
+    font-size: 0.9rem;
+}
+
+.file-expiration {
+    margin-top: 0.2rem;
+}
+
+.file-expired {
+    color: #f0a49c !important;
+    font-weight: bold;
+}
+
+.checksum-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.55rem;
+}
+
+.checksum-row code {
+    display: block;
+    max-width: 38rem;
+    overflow: hidden;
+    color: #bbb1aa;
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.copy-button {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: #f0c36a;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.copy-button:hover {
+    color: white;
+}
+
+.file-heading-actions,
+.file-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.file-actions {
+    flex-shrink: 0;
+}
+
+.download-file-button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.delete-button {
+    border: 1px solid #a84d43;
+    background: transparent;
+    color: #f0a49c;
+    padding: 0.65rem 1rem;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    border-color: #f0a49c;
+    background: rgba(168, 77, 67, 0.2);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.section-label {
+    color: #f0c36a;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.message-board h2,
+.board-intro {
+    text-align: center;
+}
+
+.board-intro {
+    color: #dddddd;
+    margin-bottom: 1.5rem;
+}
+
+.message-form {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(240, 195, 106, 0.35);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.message-form label {
+    color: #f0c36a;
+    font-weight: bold;
+}
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem;
+    border: 1px solid rgba(240, 195, 106, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font: inherit;
+}
+
+.message-form textarea {
+    resize: vertical;
+}
+
+.message-form input:focus,
+.message-form textarea:focus {
+    outline: none;
+    border-color: #f0c36a;
+    box-shadow: 0 0 18px rgba(240, 195, 106, 0.16);
+}
+
+.message-form-footer,
+.message-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#message-status {
+    color: #dddddd;
+}
+
+.message-heading-row {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.message-heading-row h3 {
+    color: #f0c36a;
+}
+
+.refresh-button {
+    border: 1px solid rgba(240, 195, 106, 0.5);
+    background: transparent;
+    color: #f0c36a;
+    padding: 0.45rem 0.75rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.refresh-button:hover {
+    border-color: white;
+    color: white;
+}
+
+.message-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.message-history {
+    max-height: 30rem;
+    padding: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgba(240, 195, 106, 0.4);
+    background: rgba(255, 255, 255, 0.02);
+    scrollbar-color: #f0c36a #100e0d;
+    scrollbar-width: thin;
+}
+
+.message-history:focus-visible {
+    outline: 2px solid #f0c36a;
+    outline-offset: 3px;
+}
+
+.message-card {
+    padding: 1.25rem;
+    border-left: 3px solid #f0c36a;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.message-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.message-card h4 {
+    color: #f0c36a;
+}
+
+.message-card time,
+.message-empty,
+.message-offline {
+    color: #aaaaaa;
+}
+
+.message-card p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-empty,
+.message-offline {
+    padding: 1.5rem;
+    border: 1px dashed rgba(240, 195, 106, 0.25);
+    text-align: center;
+}
+
+.message-offline strong {
+    display: block;
+    color: #f0c36a;
+    margin-bottom: 0.35rem;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 /* Footer */
 footer {
     background-color: black;
@@ -193,6 +607,41 @@ footer {
 
     .game-list {
         grid-template-columns: 1fr;
+    }
+
+    .message-form-footer,
+    .message-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .login-form {
+        grid-template-columns: 1fr;
+    }
+
+    .account-panel,
+    .file-card,
+    .storage-meter,
+    .lab-server-status-row,
+    .checksum-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lab-server-cover {
+        min-height: 28rem;
+    }
+
+    .lab-server-cover img {
+        height: min(68vh, 40rem);
+    }
+
+    .message-history {
+        max-height: 22rem;
+    }
+
+    .checksum-row code {
+        max-width: min(30rem, 70vw);
     }
 }
 

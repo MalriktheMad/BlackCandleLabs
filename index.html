@@ -33,6 +33,101 @@
             </ul>
         </section>
 
+        <div class="lab-server-status-row">
+            <h2>Lab Server</h2>
+            <div id="server-status" class="server-status server-checking" role="status" aria-live="polite">
+                <span class="status-light" aria-hidden="true"></span>
+                <span id="server-status-text">Checking…</span>
+            </div>
+        </div>
+
+        <div class="lab-server-panel">
+            <section id="lab-server-cover" class="lab-server-cover" aria-label="Lab server workspace unavailable">
+                <img src="logos/wing-master-cricket.png" alt="Wing Master Cricket standing watch while the lab server is offline">
+            </section>
+
+            <div id="lab-server-content" hidden>
+
+            <section id="developer-access" class="developer-access" aria-labelledby="developer-access-heading">
+                <p class="section-label">Private workspace</p>
+                <h2 id="developer-access-heading">Developer Access</h2>
+
+                <form id="login-form" class="login-form">
+                    <label for="login-username">Username</label>
+                    <input id="login-username" name="username" autocomplete="username" required>
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                    <button id="login-submit" class="form-button" type="submit">Log In</button>
+                </form>
+
+                <div id="account-panel" class="account-panel" hidden>
+                    <p>Logged in as <strong id="account-name"></strong></p>
+                    <button id="logout-button" class="refresh-button" type="button">Log Out</button>
+                </div>
+                <output id="auth-status" class="workspace-status" aria-live="polite"></output>
+            </section>
+
+            <section id="message-board" class="message-board" aria-labelledby="message-board-heading">
+                <p class="section-label">Lab communications</p>
+                <h2 id="message-board-heading">Lab Zero Message Board</h2>
+
+                <p id="message-login-required" class="message-empty">Log in above to leave a message.</p>
+                <form id="message-form" class="message-form" hidden>
+                    <label for="message-body">Message</label>
+                    <textarea id="message-body" name="body" maxlength="1000" rows="5" required></textarea>
+
+                    <div class="message-form-footer">
+                        <output id="message-status" aria-live="polite"></output>
+                        <button id="message-submit" class="form-button" type="submit">Post Message</button>
+                    </div>
+                </form>
+
+                <div class="message-heading-row">
+                    <h3>Recent Messages</h3>
+                    <button id="message-refresh" class="refresh-button" type="button">Refresh</button>
+                </div>
+                <div id="messages" class="message-list message-history" aria-live="polite" tabindex="0" aria-label="Recent message history"></div>
+            </section>
+
+            <section id="file-transfer" class="file-transfer" aria-labelledby="file-transfer-heading" hidden>
+                <p class="section-label">Developer workspace</p>
+                <h2 id="file-transfer-heading">File Transfer</h2>
+                <p class="board-intro">Share project assets with authenticated Black Candle Labs developers.</p>
+
+                <form id="upload-form" class="upload-form">
+                    <label for="upload-file">Choose a file</label>
+                    <input id="upload-file" name="file" type="file" required>
+                    <label for="upload-expiration">Expiration</label>
+                    <select id="upload-expiration" name="expiresInDays">
+                        <option value="">Never</option>
+                        <option value="1">1 day</option>
+                        <option value="7">7 days</option>
+                        <option value="30">30 days</option>
+                        <option value="90">90 days</option>
+                    </select>
+                    <div class="message-form-footer">
+                        <output id="upload-status" aria-live="polite"></output>
+                        <button id="upload-submit" class="form-button" type="submit">Upload File</button>
+                    </div>
+                </form>
+
+                <div class="storage-meter" aria-live="polite">
+                    <span id="storage-personal">Personal: 0 B</span>
+                    <span id="storage-workspace">Workspace: 0 B</span>
+                    <span id="storage-expired">Expired: 0</span>
+                </div>
+                <div class="message-heading-row">
+                    <h3>Shared Files</h3>
+                    <div class="file-heading-actions">
+                        <button id="cleanup-expired" class="delete-button" type="button" hidden>Delete Expired</button>
+                        <button id="file-refresh" class="refresh-button" type="button">Refresh</button>
+                    </div>
+                </div>
+                <div id="files" class="file-list"></div>
+            </section>
+            </div>
+        </div>
+
         <section id="contact" class="contact">
             <h2>Everything below this point is R&D of all sorts.</h2>
         </section>
@@ -72,5 +167,6 @@
     <footer>
         <p>&copy; 2026 Black Candle Labs. All rights reserved.</p>
     </footer>
+    <script src="message-board.js"></script>
 </body>
 </html>
