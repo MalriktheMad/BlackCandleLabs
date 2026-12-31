@@ -34,6 +34,7 @@ const messageStatus = document.querySelector("#message-status");
 const messageSubmit = document.querySelector("#message-submit");
 const messageRefresh = document.querySelector("#message-refresh");
 const fileTransfer = document.querySelector("#file-transfer");
+const galleryPrototype = document.querySelector("#gallery-prototype");
 const uploadForm = document.querySelector("#upload-form");
 const uploadButton = document.querySelector("#upload-submit");
 const uploadStatus = document.querySelector("#upload-status");
@@ -110,10 +111,12 @@ function setUser(user) {
     cleanupExpiredButton.hidden = !user?.isAdmin;
 
     if (loggedIn) {
+        galleryPrototype.href = apiUrl("/api/prototypes/gallery");
         accountName.textContent = user.displayName;
         void loadFiles();
         void refreshPresence();
     } else {
+        galleryPrototype.removeAttribute("href");
         accountName.textContent = "";
         filesElement.replaceChildren();
         resetStorageDisplay();

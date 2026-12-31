@@ -371,6 +371,29 @@ a:hover {
     margin-left: auto;
 }
 
+.prototypes {
+    margin: 2rem 0 0;
+    padding: 1.25rem clamp(0.75rem, 3vw, 1.5rem);
+    border: 1px solid rgba(240, 195, 106, 0.35);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.prototypes h3 {
+    color: #f0c36a;
+    margin-bottom: 0.5rem;
+}
+
+.prototypes p {
+    color: #dddddd;
+}
+
+.prototypes .form-button {
+    display: inline-block;
+    max-width: 100%;
+    color: black;
+    text-decoration: none;
+}
+
 .upload-form {
     display: grid;
     gap: 0.75rem;
